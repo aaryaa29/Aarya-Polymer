@@ -20,10 +20,12 @@ function CheckoutModal({
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     if (!isOpen) {
       setIsSubmitted(false);
+      setIsSubmitting(false);
     }
   }, [isOpen]);
 
@@ -31,11 +33,16 @@ function CheckoutModal({
 
   const canSubmit = Boolean(name.trim() && phone.trim() && isValidEmail(email));
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!canSubmit) return;
-    onConfirm({ name: name.trim(), phone: phone.trim(), email: email.trim() });
-    setIsSubmitted(true);
+    if (!canSubmit || isSubmitting) return;
+    setIsSubmitting(true);
+    try {
+      await onConfirm({ name: name.trim(), phone: phone.trim(), email: email.trim() });
+      setIsSubmitted(true);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -60,7 +67,7 @@ function CheckoutModal({
             </div>
             <h3>Order Enquiry Sent</h3>
             <p>
-              Your itemized Price Quotation has been sent to WhatsApp and the PDF copy has been downloaded to your device (you can also attach it in WhatsApp). Official GST Tax Invoice will be issued after payment confirmation.
+              Your order message and Quotation PDF link have been opened in WhatsApp, and a PDF copy was downloaded to your device. Official GST Tax Invoice will be issued after payment confirmation.
             </p>
             <div className="checkout-modal-footer">
               <button
@@ -152,9 +159,9 @@ function CheckoutModal({
               <button
                 type="submit"
                 className="btn checkout-modal-submit"
-                disabled={!canSubmit}
+                disabled={!canSubmit || isSubmitting}
               >
-                Order via WhatsApp
+                {isSubmitting ? 'Preparing Quotation...' : 'Order via WhatsApp'}
               </button>
             </div>
           </form>

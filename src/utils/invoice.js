@@ -17,7 +17,7 @@ export function createQuotationNumber(now = new Date()) {
   return `AP-Q-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`;
 }
 
-export function downloadQuotationPdf({ cartItems, subtotal, gstAmount, grandTotal, customer = {}, quotationNo: providedQuotationNo }) {
+export function buildQuotationPdf({ cartItems, subtotal, gstAmount, grandTotal, customer = {}, quotationNo: providedQuotationNo }) {
   const doc = new jsPDF({ unit: 'pt', format: 'a4' });
   const pageWidth = doc.internal.pageSize.getWidth();
   const margin = 40;
@@ -151,6 +151,18 @@ export function downloadQuotationPdf({ cartItems, subtotal, gstAmount, grandTota
   doc.setFont('helvetica', 'normal');
   doc.text('Official GST Tax Invoice will be issued by Aarya Polymer only after payment confirmation.', margin, y + 14);
 
-  doc.save(`Aarya_Polymer_Quotation_${quotationNo}.pdf`);
+  const fileName = `Aarya_Polymer_Quotation_${quotationNo}.pdf`;
+  return { doc, quotationNo, fileName };
+}
+
+export function downloadQuotationPdf(params) {
+  const { doc, quotationNo, fileName } = buildQuotationPdf(params);
+  doc.save(fileName);
   return quotationNo;
+}
+
+export function getQuotationPdfBlob(params) {
+  const { doc, quotationNo, fileName } = buildQuotationPdf(params);
+  const blob = doc.output('blob');
+  return { doc, blob, quotationNo, fileName };
 }

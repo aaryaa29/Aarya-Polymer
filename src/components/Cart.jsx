@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { X, Minus, Plus, Trash2 } from 'lucide-react';
 import CheckoutModal from './CheckoutModal';
-import { calculateGstBreakdown, createQuotationNumber, downloadQuotationPdf } from '../utils/invoice';
-import { saveOrderEnquiry } from '../lib/supabase';
+import { calculateGstBreakdown, createQuotationNumber, downloadQuotationPdf, getQuotationPdfBlob } from '../utils/invoice';
+import { saveOrderEnquiry, uploadQuotationPdf } from '../lib/supabase';
 import './Cart.css';
 
 function CartItemRow({ item, updateQuantity, setItemQuantity }) {
@@ -109,7 +109,7 @@ function Cart({ isOpen, onClose, cartItems, updateQuantity, setItemQuantity, car
     });
   };
 
-  const handleCheckout = (userDetails) => {
+  const handleCheckout = async (userDetails) => {
     const { name, phone, email } = userDetails;
     if (cartItems.length === 0 || !name.trim() || !phone.trim() || !email.trim()) return;
 
@@ -120,25 +120,14 @@ function Cart({ isOpen, onClose, cartItems, updateQuantity, setItemQuantity, car
     };
 
     const quotationNo = createQuotationNumber();
-    const dateStr = new Date().toLocaleDateString('en-IN');
-
     const details = cartItems
       .map(item => `${item.name}${item.size ? ` (${item.size})` : ''} (Qty: ${item.quantity})`)
       .join(', ');
 
-    saveOrderEnquiry({
-      type: 'Cart Checkout',
-      name: cleanCustomer.name,
-      phone: cleanCustomer.phone,
-      email: cleanCustomer.email,
-      details: `[${quotationNo}] ${details}`,
-      subtotal,
-      gstAmount,
-      totalAmount: grandTotal,
-    });
+    // Open WhatsApp tab synchronously on click so popup blockers don't block it
+    const waWindow = window.open('', '_blank');
 
-    // Automatically download the unpaid Price Quotation PDF so the customer can attach it if needed
-    downloadQuotationPdf({
+    const { doc, blob, fileName } = getQuotationPdfBlob({
       cartItems,
       subtotal,
       gstAmount,
@@ -147,33 +136,46 @@ function Cart({ isOpen, onClose, cartItems, updateQuantity, setItemQuantity, car
       quotationNo,
     });
 
-    // Format itemized Price Quotation for WhatsApp
-    let orderText = `*Aarya Polymer - Order Enquiry & Price Quotation*\n`;
-    orderText += `*Quotation No:* ${quotationNo}\n`;
-    orderText += `*Date:* ${dateStr}\n\n`;
-    orderText += `*Customer:* ${cleanCustomer.name}\n`;
-    orderText += `*Phone:* ${cleanCustomer.phone}\n`;
-    orderText += `*Email:* ${cleanCustomer.email}\n\n`;
-    orderText += `*Items:*\n`;
+    // Download local PDF copy as well
+    doc.save(fileName);
 
-    cartItems.forEach((item, idx) => {
-      const lineTotal = item.newPrice * item.quantity;
-      orderText += `${idx + 1}. *${item.name}${item.size ? ` (${item.size})` : ''}*\n`;
-      orderText += `   Qty: ${item.quantity} × ₹${item.newPrice.toFixed(2)} = ₹${lineTotal.toFixed(2)}\n`;
+    // Upload PDF to Supabase Storage so the actual PDF link can be sent in WhatsApp
+    const quotationUrl = await uploadQuotationPdf(blob, fileName);
+
+    await saveOrderEnquiry({
+      type: 'Cart Checkout',
+      name: cleanCustomer.name,
+      phone: cleanCustomer.phone,
+      email: cleanCustomer.email,
+      details,
+      subtotal,
+      gstAmount,
+      totalAmount: grandTotal,
+      quotationNo,
+      quotationUrl,
     });
 
-    orderText += `\n*Subtotal:* ₹${subtotal.toFixed(2)}\n`;
-    orderText += `*Estimated GST (18%):* ₹${gstAmount.toFixed(2)}\n`;
-    orderText += `*Estimated Total (incl. GST):* ₹${grandTotal.toFixed(2)}\n\n`;
-    orderText += `_Note: Unpaid Price Quotation / Estimate only (not a Tax Invoice or proof of payment). Official GST Tax Invoice will be issued after payment confirmation._`;
+    let orderText = `Hello Aarya Polymer, I would like to place an order.\n\n`;
+    orderText += `*Name:* ${cleanCustomer.name}\n`;
+    orderText += `*Phone:* ${cleanCustomer.phone}\n`;
+    orderText += `*Email:* ${cleanCustomer.email}\n`;
+    orderText += `*Quotation No:* ${quotationNo}\n`;
+    orderText += `*Estimated Total (incl. 18% GST):* ₹${grandTotal.toFixed(2)}\n`;
+    if (quotationUrl) {
+      orderText += `\n*Quotation PDF:* ${quotationUrl}`;
+    } else {
+      orderText += `\n_(Quotation PDF downloaded to my device - please find it attached.)_`;
+    }
 
     const encodedText = encodeURIComponent(orderText);
-
-    // WhatsApp number
     const waNumber = "918177906464";
     const waUrl = `https://wa.me/${waNumber}?text=${encodedText}`;
 
-    window.open(waUrl, "_blank");
+    if (waWindow) {
+      waWindow.location.href = waUrl;
+    } else {
+      window.open(waUrl, "_blank");
+    }
   };
 
   const handleCloseCheckout = () => {

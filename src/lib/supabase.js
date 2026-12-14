@@ -8,6 +8,28 @@ export const supabase =
     ? createClient(supabaseUrl, supabaseAnonKey)
     : null;
 
+export async function uploadQuotationPdf(blob, fileName) {
+  if (!supabase) {
+    return null;
+  }
+
+  const filePath = `${Date.now()}_${fileName}`;
+  const { error } = await supabase.storage
+    .from('quotations')
+    .upload(filePath, blob, {
+      contentType: 'application/pdf',
+      upsert: true,
+    });
+
+  if (error) {
+    console.error('Failed to upload quotation PDF to Supabase Storage:', error);
+    return null;
+  }
+
+  const { data } = supabase.storage.from('quotations').getPublicUrl(filePath);
+  return data?.publicUrl || null;
+}
+
 export async function saveOrderEnquiry(payload) {
   if (!supabase) {
     console.warn('Supabase is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env.');
@@ -24,6 +46,8 @@ export async function saveOrderEnquiry(payload) {
       subtotal: payload.subtotal ?? null,
       gst_amount: payload.gstAmount ?? null,
       total_amount: payload.totalAmount ?? null,
+      quotation_no: payload.quotationNo ?? null,
+      quotation_url: payload.quotationUrl ?? null,
     },
   ]);
 
