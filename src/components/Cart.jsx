@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, Minus, Plus, Trash2 } from 'lucide-react';
 import CheckoutModal from './CheckoutModal';
-import { calculateGstBreakdown, downloadQuotationPdf } from '../utils/invoice';
+import { calculateGstBreakdown, createQuotationNumber, downloadQuotationPdf } from '../utils/invoice';
 import { saveOrderEnquiry } from '../lib/supabase';
 import './Cart.css';
 
@@ -113,33 +113,59 @@ function Cart({ isOpen, onClose, cartItems, updateQuantity, setItemQuantity, car
     const { name, phone, email } = userDetails;
     if (cartItems.length === 0 || !name.trim() || !phone.trim() || !email.trim()) return;
 
+    const cleanCustomer = {
+      name: name.trim(),
+      phone: phone.trim(),
+      email: email.trim(),
+    };
+
+    const quotationNo = createQuotationNumber();
+    const dateStr = new Date().toLocaleDateString('en-IN');
+
     const details = cartItems
       .map(item => `${item.name}${item.size ? ` (${item.size})` : ''} (Qty: ${item.quantity})`)
       .join(', ');
 
     saveOrderEnquiry({
       type: 'Cart Checkout',
-      name: name.trim(),
-      phone: phone.trim(),
-      email: email.trim(),
-      details,
+      name: cleanCustomer.name,
+      phone: cleanCustomer.phone,
+      email: cleanCustomer.email,
+      details: `[${quotationNo}] ${details}`,
       subtotal,
       gstAmount,
       totalAmount: grandTotal,
     });
 
-    // Format cart text for WhatsApp
-    let orderText = `Hello! I would like to place an order:\n\n*Name:* ${name.trim()}\n*Phone:* ${phone.trim()}\n*Email:* ${email.trim()}\n\n`;
-
-    cartItems.forEach(item => {
-      orderText += `*${item.name}${item.size ? ` (${item.size})` : ''}*\n`;
-      orderText += `Quantity: ${item.quantity}\n`;
-      orderText += `Price: ₹${(item.newPrice * item.quantity).toFixed(2)}\n\n`;
+    // Automatically download the unpaid Price Quotation PDF so the customer can attach it if needed
+    downloadQuotationPdf({
+      cartItems,
+      subtotal,
+      gstAmount,
+      grandTotal,
+      customer: cleanCustomer,
+      quotationNo,
     });
 
-    orderText += `*Subtotal:* ₹${subtotal.toFixed(2)}\n`;
-    orderText += `*GST (18%):* ₹${gstAmount.toFixed(2)}\n`;
-    orderText += `*Grand Total (incl. GST):* ₹${grandTotal.toFixed(2)}`;
+    // Format itemized Price Quotation for WhatsApp
+    let orderText = `*Aarya Polymer — Order Enquiry & Price Quotation*\n`;
+    orderText += `*Quotation No:* ${quotationNo}\n`;
+    orderText += `*Date:* ${dateStr}\n\n`;
+    orderText += `*Customer:* ${cleanCustomer.name}\n`;
+    orderText += `*Phone:* ${cleanCustomer.phone}\n`;
+    orderText += `*Email:* ${cleanCustomer.email}\n\n`;
+    orderText += `*Items:*\n`;
+
+    cartItems.forEach((item, idx) => {
+      const lineTotal = item.newPrice * item.quantity;
+      orderText += `${idx + 1}. *${item.name}${item.size ? ` (${item.size})` : ''}*\n`;
+      orderText += `   Qty: ${item.quantity} × ₹${item.newPrice.toFixed(2)} = ₹${lineTotal.toFixed(2)}\n`;
+    });
+
+    orderText += `\n*Subtotal:* ₹${subtotal.toFixed(2)}\n`;
+    orderText += `*Estimated GST (18%):* ₹${gstAmount.toFixed(2)}\n`;
+    orderText += `*Estimated Total (incl. GST):* ₹${grandTotal.toFixed(2)}\n\n`;
+    orderText += `_Note: Unpaid Price Quotation / Estimate only (not a Tax Invoice or proof of payment). Official GST Tax Invoice will be issued after payment confirmation._`;
 
     const encodedText = encodeURIComponent(orderText);
 

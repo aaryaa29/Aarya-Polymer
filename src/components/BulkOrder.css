@@ -38,6 +38,7 @@
 
 .contact-input {
   flex: 1;
+  min-width: 0;
 }
 
 .bulk-order-title {

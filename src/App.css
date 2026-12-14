@@ -2,6 +2,8 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 .main-content {
@@ -61,6 +63,10 @@
   }
 }
 
+.products-grid > * {
+  min-width: 0;
+}
+
 .contact-info {
   display: grid;
   grid-template-columns: repeat(1, 1fr);
@@ -74,6 +80,7 @@
 }
 
 .contact-item {
+  min-width: 0;
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: 8px;

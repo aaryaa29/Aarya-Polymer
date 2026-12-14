@@ -13,13 +13,17 @@ export function calculateGstBreakdown(subtotal) {
   };
 }
 
-export function downloadQuotationPdf({ cartItems, subtotal, gstAmount, grandTotal, customer = {} }) {
+export function createQuotationNumber(now = new Date()) {
+  return `AP-Q-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`;
+}
+
+export function downloadQuotationPdf({ cartItems, subtotal, gstAmount, grandTotal, customer = {}, quotationNo: providedQuotationNo }) {
   const doc = new jsPDF({ unit: 'pt', format: 'a4' });
   const pageWidth = doc.internal.pageSize.getWidth();
   const margin = 40;
   const contentWidth = pageWidth - margin * 2;
   const now = new Date();
-  const quotationNo = `AP-Q-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`;
+  const quotationNo = providedQuotationNo || createQuotationNumber(now);
 
   // Header band
   doc.setFillColor(153, 197, 196);
@@ -148,4 +152,5 @@ export function downloadQuotationPdf({ cartItems, subtotal, gstAmount, grandTota
   doc.text('Official GST Tax Invoice will be issued by Aarya Polymer only after payment confirmation.', margin, y + 14);
 
   doc.save(`Aarya_Polymer_Quotation_${quotationNo}.pdf`);
+  return quotationNo;
 }

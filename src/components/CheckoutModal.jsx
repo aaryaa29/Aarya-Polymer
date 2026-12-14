@@ -60,7 +60,7 @@ function CheckoutModal({
             </div>
             <h3>Order Enquiry Sent</h3>
             <p>
-              Your order details have been prepared for WhatsApp. You can download an unpaid Price Quotation below; the official GST Tax Invoice will be issued after payment confirmation.
+              Your itemized Price Quotation has been sent to WhatsApp and the PDF copy has been downloaded to your device (you can also attach it in WhatsApp). Official GST Tax Invoice will be issued after payment confirmation.
             </p>
             <div className="checkout-modal-footer">
               <button
