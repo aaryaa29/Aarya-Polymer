@@ -1,0 +1,95 @@
+.section-bulk-order {
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  padding: 4.5rem 0;
+}
+
+.bulk-order-card {
+  max-width: 820px;
+  margin: 0 auto;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+}
+
+.bulk-order-btn span {
+  font-weight: 600;
+}
+
+.bulk-order-contact-fields {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+@media (min-width: 768px) {
+  .bulk-order-contact-fields {
+    flex-direction: row;
+  }
+
+  .bulk-order-card {
+    padding: 3rem;
+  }
+}
+
+.contact-input {
+  flex: 1;
+}
+
+.bulk-order-title {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  color: var(--text-primary);
+}
+
+.bulk-order-subtitle {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin-bottom: 2rem;
+}
+
+.bulk-order-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}
+
+.bulk-order-input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  resize: vertical;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.bulk-order-input:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: var(--ice-blue-dark);
+  box-shadow: 0 0 0 3px rgba(153, 197, 196, 0.35);
+}
+
+.bulk-order-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1.8rem;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+}
+
+.bulk-order-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

@@ -1,0 +1,38 @@
+.phone-input-wrapper {
+  width: 100%;
+  flex: 1;
+}
+
+.phone-input-wrapper .iti {
+  width: 100%;
+  display: block;
+}
+
+.phone-input-wrapper .iti__country-container {
+  z-index: 2;
+}
+
+.phone-input-wrapper .iti__selected-country-primary {
+  border-radius: 6px 0 0 6px;
+}
+
+.phone-input-wrapper .iti__selected-dial-code {
+  font-family: var(--font-main);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.phone-input-wrapper .iti__dropdown-content {
+  z-index: 10050;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 12px 28px rgba(43, 48, 54, 0.16);
+  font-family: var(--font-main);
+}
+
+.phone-input-wrapper .iti__search-input {
+  font-family: var(--font-main);
+  font-size: 0.9rem;
+  padding: 0.55rem 0.75rem;
+}
