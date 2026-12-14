@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
 import { Send } from 'lucide-react';
 import PhoneInput from './PhoneInput';
+import { saveOrderEnquiry } from '../lib/supabase';
 import './BulkOrder.css';
+
+const isValidEmail = (val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim());
 
 function BulkOrder() {
   const [name, setName] = useState('');
@@ -9,41 +12,32 @@ function BulkOrder() {
   const [email, setEmail] = useState('');
   const [requestText, setRequestText] = useState('');
 
-  const handleSendRequest = () => {
-    if (!requestText.trim() || !name.trim() || !phone.trim()) return;
+  const canSubmit = Boolean(
+    requestText.trim() && name.trim() && phone.trim() && isValidEmail(email)
+  );
 
-    // Send to Google Sheets
-    const scriptUrl = "https://script.google.com/macros/s/AKfycbydusWFR2VJNSPmbR-pcyhfAMHa8FCT4nffC-QC3NW1RauvtBrJLUz7EwwBZ6IB3wLFCA/exec";
-    
-    try {
-      fetch(scriptUrl, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: {
-          'Content-Type': 'text/plain',
-        },
-        body: JSON.stringify({
-          type: 'Bulk Order',
-          name: name,
-          phone: phone,
-          email: email,
-          details: requestText
-        })
-      });
-    } catch (e) {
-      console.error("Failed to send to Google Sheets", e);
-    }
+  const handleSendRequest = (e) => {
+    e.preventDefault();
+    if (!canSubmit) return;
+
+    saveOrderEnquiry({
+      type: 'Bulk Order',
+      name: name.trim(),
+      phone: phone.trim(),
+      email: email.trim(),
+      details: requestText.trim(),
+    });
 
     // Format text for WhatsApp
-    const orderText = `*Bulk Order / Custom Request*\n\n*Name:* ${name}\n*Phone:* ${phone}\n${email ? `*Email:* ${email}\n\n` : '\n'}*Request:*\n${requestText}`;
+    const orderText = `*Bulk Order / Custom Request*\n\n*Name:* ${name.trim()}\n*Phone:* ${phone.trim()}\n*Email:* ${email.trim()}\n\n*Request:*\n${requestText.trim()}`;
     const encodedText = encodeURIComponent(orderText);
-    
+
     // WhatsApp number
-    const waNumber = "918177906464"; 
+    const waNumber = "918177906464";
     const waUrl = `https://wa.me/${waNumber}?text=${encodedText}`;
-    
+
     window.open(waUrl, "_blank");
-    setRequestText(''); // Clear after sending
+    setRequestText('');
     setName('');
     setPhone('');
     setEmail('');
@@ -58,7 +52,7 @@ function BulkOrder() {
             Share your required products and quantities, and we will send factory pricing on WhatsApp.
           </p>
           
-          <div className="bulk-order-form">
+          <form className="bulk-order-form" onSubmit={handleSendRequest} noValidate>
             <div className="bulk-order-contact-fields">
               <input 
                 type="text" 
@@ -79,9 +73,10 @@ function BulkOrder() {
               <input 
                 type="email" 
                 className="bulk-order-input contact-input" 
-                placeholder="Email Address (Optional)" 
+                placeholder="Email Address *" 
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                required
               />
             </div>
             <textarea
@@ -94,14 +89,14 @@ function BulkOrder() {
             ></textarea>
             
             <button 
+              type="submit"
               className="btn btn-primary bulk-order-btn" 
-              onClick={handleSendRequest}
-              disabled={!requestText.trim() || !name.trim() || !phone.trim()}
+              disabled={!canSubmit}
             >
               <Send size={17} />
               <span>Send Request on WhatsApp</span>
             </button>
-          </div>
+          </form>
         </div>
       </div>
     </section>

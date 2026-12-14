@@ -128,7 +128,7 @@
     gap: 2.25rem;
   }
 
-  .mobile-menu-btn {
+  .btn-icon.mobile-menu-btn {
     display: none;
   }
 }

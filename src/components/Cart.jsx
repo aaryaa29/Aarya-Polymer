@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { X, Minus, Plus, Trash2 } from 'lucide-react';
+import { X, Minus, Plus, Trash2, Download } from 'lucide-react';
 import CheckoutModal from './CheckoutModal';
+import { calculateGstBreakdown, downloadInvoicePdf } from '../utils/invoice';
+import { saveOrderEnquiry } from '../lib/supabase';
 import './Cart.css';
 
 function CartItemRow({ item, updateQuantity, setItemQuantity }) {
@@ -94,53 +96,57 @@ function CartItemRow({ item, updateQuantity, setItemQuantity }) {
 
 function Cart({ isOpen, onClose, cartItems, updateQuantity, setItemQuantity, cartTotal }) {
   const [isCheckingOut, setIsCheckingOut] = useState(false);
-  
+  const { subtotal, gstAmount, grandTotal } = calculateGstBreakdown(cartTotal);
+
+  const handleDownloadInvoice = (customer = {}) => {
+    if (cartItems.length === 0) return;
+    downloadInvoicePdf({
+      cartItems,
+      subtotal,
+      gstAmount,
+      grandTotal,
+      customer,
+    });
+  };
+
   const handleCheckout = (userDetails) => {
     const { name, phone, email } = userDetails;
-    if (cartItems.length === 0 || !name.trim() || !phone.trim()) return;
-    
-    // Send to Google Sheets
-    const scriptUrl = "https://script.google.com/macros/s/AKfycbydusWFR2VJNSPmbR-pcyhfAMHa8FCT4nffC-QC3NW1RauvtBrJLUz7EwwBZ6IB3wLFCA/exec";
-    
-    let details = cartItems.map(item => `${item.name}${item.size ? ` (${item.size})` : ''} (Qty: ${item.quantity})`).join(", ");
-    
-    try {
-      fetch(scriptUrl, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: {
-          'Content-Type': 'text/plain',
-        },
-        body: JSON.stringify({
-          type: 'Cart Checkout',
-          name: name,
-          phone: phone,
-          email: email,
-          details: details,
-          totalAmount: cartTotal
-        })
-      });
-    } catch (e) {
-      console.error("Failed to send to Google Sheets", e);
-    }
-    
+    if (cartItems.length === 0 || !name.trim() || !phone.trim() || !email.trim()) return;
+
+    const details = cartItems
+      .map(item => `${item.name}${item.size ? ` (${item.size})` : ''} (Qty: ${item.quantity})`)
+      .join(', ');
+
+    saveOrderEnquiry({
+      type: 'Cart Checkout',
+      name: name.trim(),
+      phone: phone.trim(),
+      email: email.trim(),
+      details,
+      subtotal,
+      gstAmount,
+      totalAmount: grandTotal,
+    });
+
     // Format cart text for WhatsApp
-    let orderText = `Hello! I would like to place an order:\n\n*Name:* ${name}\n*Phone:* ${phone}\n${email ? `*Email:* ${email}\n\n` : '\n'}`;
-    
+    let orderText = `Hello! I would like to place an order:\n\n*Name:* ${name.trim()}\n*Phone:* ${phone.trim()}\n*Email:* ${email.trim()}\n\n`;
+
     cartItems.forEach(item => {
       orderText += `*${item.name}${item.size ? ` (${item.size})` : ''}*\n`;
       orderText += `Quantity: ${item.quantity}\n`;
       orderText += `Price: ₹${(item.newPrice * item.quantity).toFixed(2)}\n\n`;
     });
-    
-    orderText += `*Total Amount:* ₹${cartTotal.toFixed(2)}`;
-    
+
+    orderText += `*Subtotal:* ₹${subtotal.toFixed(2)}\n`;
+    orderText += `*GST (18%):* ₹${gstAmount.toFixed(2)}\n`;
+    orderText += `*Grand Total (incl. GST):* ₹${grandTotal.toFixed(2)}`;
+
     const encodedText = encodeURIComponent(orderText);
-    
+
     // WhatsApp number
-    const waNumber = "918177906464"; 
+    const waNumber = "918177906464";
     const waUrl = `https://wa.me/${waNumber}?text=${encodedText}`;
-    
+
     window.open(waUrl, "_blank");
     setIsCheckingOut(false);
     onClose();
@@ -178,13 +184,33 @@ function Cart({ isOpen, onClose, cartItems, updateQuantity, setItemQuantity, car
         
         {cartItems.length > 0 && (
           <div className="cart-footer">
-            <div className="cart-total">
-              <span>Total</span>
-              <span className="total-amount">₹{cartTotal.toFixed(2)}</span>
+            <div className="cart-summary-rows">
+              <div className="cart-summary-row">
+                <span>Subtotal</span>
+                <span>₹{subtotal.toFixed(2)}</span>
+              </div>
+              <div className="cart-summary-row">
+                <span>GST (18%)</span>
+                <span>₹{gstAmount.toFixed(2)}</span>
+              </div>
+              <div className="cart-total">
+                <span>Total (incl. GST)</span>
+                <span className="total-amount">₹{grandTotal.toFixed(2)}</span>
+              </div>
             </div>
-            <button className="btn btn-primary checkout-btn" onClick={() => setIsCheckingOut(true)}>
-              Proceed to Checkout
-            </button>
+            <div className="cart-footer-actions">
+              <button
+                type="button"
+                className="btn btn-outline invoice-btn"
+                onClick={() => handleDownloadInvoice()}
+              >
+                <Download size={16} />
+                <span>Download Invoice</span>
+              </button>
+              <button className="btn btn-primary checkout-btn" onClick={() => setIsCheckingOut(true)}>
+                Proceed to Checkout
+              </button>
+            </div>
           </div>
         )}
       </div>
@@ -192,7 +218,10 @@ function Cart({ isOpen, onClose, cartItems, updateQuantity, setItemQuantity, car
       <CheckoutModal 
         isOpen={isCheckingOut} 
         onClose={() => setIsCheckingOut(false)} 
-        cartTotal={cartTotal}
+        subtotal={subtotal}
+        gstAmount={gstAmount}
+        grandTotal={grandTotal}
+        onDownloadInvoice={handleDownloadInvoice}
         onConfirm={handleCheckout}
       />
     </>

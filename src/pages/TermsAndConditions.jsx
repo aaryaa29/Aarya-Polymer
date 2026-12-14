@@ -25,18 +25,19 @@ function TermsAndConditions() {
           </section>
 
           <section className="legal-section">
-            <h2>2. Product Listings &amp; Pricing</h2>
+            <h2>2. Product Listings, Pricing &amp; GST</h2>
             <ul>
-              <li>Displayed prices are in Indian Rupees (INR) for the selected pack size (such as 100 ml or 500 ml).</li>
-              <li>Applicable GST, freight, and bulk-order discounts are confirmed directly by our sales team on WhatsApp or proforma invoice prior to dispatch.</li>
+              <li>Displayed product prices are in Indian Rupees (INR) for the selected pack size (such as 100 ml or 500 ml) before tax.</li>
+              <li>Goods and Services Tax (GST) at <strong>18%</strong> is calculated on the cart subtotal and shown before checkout, and you may download a proforma/GST invoice directly from the cart or checkout screen.</li>
+              <li>Freight charges and bulk-order rates are confirmed directly by our sales team on WhatsApp, email, or final invoice prior to dispatch.</li>
               <li>Product availability and pricing are subject to change without prior notice.</li>
             </ul>
           </section>
 
           <section className="legal-section">
-            <h2>3. Orders &amp; Confirmation</h2>
+            <h2>3. Orders, Email &amp; Confirmation</h2>
             <p>
-              Submitting the Cart Checkout or Bulk Order form sends an order enquiry to our sales team via WhatsApp and our enquiry log. An order is considered confirmed only after Aarya Polymer verifies stock, final invoice value, and payment/dispatch terms with you.
+              A valid email address and phone number are required when submitting a Cart Checkout or Bulk Order request so we can send order confirmations, invoices, and dispatch updates. Submitting a form sends an order enquiry to our sales team via WhatsApp and records it in our database; an order is confirmed only after Aarya Polymer verifies stock, final invoice value, and payment/dispatch terms with you.
             </p>
           </section>
 

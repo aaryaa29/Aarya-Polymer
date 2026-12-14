@@ -182,11 +182,27 @@
   background-color: var(--bg-primary);
 }
 
+.cart-summary-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.cart-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
 .cart-total {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1.15rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border-color);
   font-size: 1.08rem;
   font-weight: 700;
 }
@@ -194,6 +210,17 @@
 .total-amount {
   color: var(--brand-primary);
   font-size: 1.2rem;
+}
+
+.cart-footer-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.invoice-btn {
+  width: 100%;
+  gap: 0.45rem;
 }
 
 .checkout-btn {

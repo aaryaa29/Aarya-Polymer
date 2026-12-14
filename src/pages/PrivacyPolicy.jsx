@@ -27,12 +27,12 @@ function PrivacyPolicy() {
           <section className="legal-section">
             <h2>2. Information We Collect</h2>
             <p>
-              When you place an order enquiry through our Cart Checkout or submit a Bulk Order request, we collect only the details you enter in the form:
+              When you place an order enquiry through our Cart Checkout or submit a Bulk Order request, we require the following contact details:
             </p>
             <ul>
               <li>Full Name or Company Name</li>
               <li>Phone Number (including country dial code)</li>
-              <li>Email Address (optional)</li>
+              <li>Email Address (mandatory for order confirmations, GST/proforma invoices, and enquiry follow-ups)</li>
               <li>Requested products, pack sizes, quantities, and order notes</li>
             </ul>
           </section>
@@ -42,15 +42,16 @@ function PrivacyPolicy() {
             <p>Your submitted details are used strictly to process your order enquiry and communicate with you:</p>
             <ul>
               <li>To prepare and open your pre-filled order message on WhatsApp with our sales desk</li>
-              <li>To record your enquiry in our internal order log (Google Sheets) so our team can follow up with pricing, GST invoicing, and dispatch updates</li>
-              <li>We do not sell, rent, or trade your personal contact information to third-party marketers</li>
+              <li>To email order confirmations, proforma/GST invoices, quotation updates, and dispatch information</li>
+              <li>To store your enquiry record securely in our Supabase database so our team can manage fulfillment and GST invoicing</li>
+              <li>We do not sell, rent, or trade your email address or phone number to third-party marketers</li>
             </ul>
           </section>
 
           <section className="legal-section">
             <h2>4. Third-Party Services</h2>
             <p>
-              Submitting an order or bulk enquiry opens WhatsApp (wa.me) to message our sales number and sends a copy of your enquiry to our Google Apps Script / Google Sheets endpoint. Your use of WhatsApp is also governed by WhatsApp&apos;s own privacy policy.
+              Submitting an order or bulk enquiry opens WhatsApp (wa.me) to message our sales number and stores a copy of your enquiry in Supabase. Your use of WhatsApp is also governed by WhatsApp&apos;s own privacy policy.
             </p>
           </section>
 

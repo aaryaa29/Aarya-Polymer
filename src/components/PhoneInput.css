@@ -25,6 +25,7 @@
 
 .phone-input-wrapper .iti__dropdown-content {
   z-index: 10050;
+  min-width: 280px;
   border: 1px solid var(--border-color);
   border-radius: 8px;
   box-shadow: 0 12px 28px rgba(43, 48, 54, 0.16);
@@ -34,5 +35,6 @@
 .phone-input-wrapper .iti__search-input {
   font-family: var(--font-main);
   font-size: 0.9rem;
-  padding: 0.55rem 0.75rem;
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
 }
