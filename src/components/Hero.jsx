@@ -16,7 +16,7 @@ function Hero() {
             Industrial Aerosol Sprays &amp; Lubricants
           </h1>
           <p className="hero-lead">
-            Manufactured by <strong>Aarya Polymer</strong> — mould release sprays, rust looseners, electrical contact cleaners, and corrosion protectors for workshops and production units.
+            Manufactured by <strong>Aarya Polymer</strong> - mould release sprays, rust looseners, electrical contact cleaners, and corrosion protectors for workshops and production units.
           </p>
 
           <div className="hero-actions">

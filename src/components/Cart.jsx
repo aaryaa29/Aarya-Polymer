@@ -148,7 +148,7 @@ function Cart({ isOpen, onClose, cartItems, updateQuantity, setItemQuantity, car
     });
 
     // Format itemized Price Quotation for WhatsApp
-    let orderText = `*Aarya Polymer — Order Enquiry & Price Quotation*\n`;
+    let orderText = `*Aarya Polymer - Order Enquiry & Price Quotation*\n`;
     orderText += `*Quotation No:* ${quotationNo}\n`;
     orderText += `*Date:* ${dateStr}\n\n`;
     orderText += `*Customer:* ${cleanCustomer.name}\n`;

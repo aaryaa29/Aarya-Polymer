@@ -90,7 +90,7 @@ export const products = [
     details: {
       summary: "Crystal-clear silicone release agent for plastic injection moulding and rubber processing that ensures smooth, defect-free part ejection.",
       points: [
-        "Economical — up to 20 release cycles per spray",
+        "Economical - up to 20 release cycles per spray",
         "Non-staining, non-toxic, suited for intricate moulds",
         "Reduces flow friction, assuring full-shots & faster cycle time"
       ]
@@ -177,7 +177,7 @@ export const products = [
     details: {
       summary: "Silicone-free release spray designed for moulded components that undergo painting, printing, bonding, or electroplating after ejection.",
       points: [
-        "Zero silicone contamination — safe for post-mould finishing",
+        "Zero silicone contamination - safe for post-mould finishing",
         "Crystal clear, non-staining, up to 20 cycles per application",
         "Reduces flow friction for clean fill on intricate moulds"
       ]
