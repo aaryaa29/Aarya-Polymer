@@ -61,7 +61,6 @@
   will-change: transform, filter;
 }
 
-.product-card:hover .product-image,
 .product-card.details-open .product-image {
   transform: scale(1.07);
   filter: blur(8px) brightness(0.82);
@@ -80,9 +79,9 @@
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
 }
 
-.product-card:hover .product-detail-backdrop,
 .product-card.details-open .product-detail-backdrop {
   opacity: 1;
   pointer-events: auto;
@@ -103,9 +102,9 @@
   transform: translateY(10px) scale(0.97);
   opacity: 0;
   transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
 }
 
-.product-card:hover .product-detail-glass,
 .product-card.details-open .product-detail-glass {
   transform: translateY(0) scale(1);
   opacity: 1;

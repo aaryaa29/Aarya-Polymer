@@ -32,7 +32,7 @@ function PrivacyPolicy() {
             <ul>
               <li>Full Name or Company Name</li>
               <li>Phone Number (including country dial code)</li>
-              <li>Email Address (mandatory for order confirmations, GST/proforma invoices, and enquiry follow-ups)</li>
+              <li>Email Address (mandatory for order confirmations, price quotations, final GST tax invoices, and enquiry follow-ups)</li>
               <li>Requested products, pack sizes, quantities, and order notes</li>
             </ul>
           </section>

@@ -13,13 +13,13 @@ export function calculateGstBreakdown(subtotal) {
   };
 }
 
-export function downloadInvoicePdf({ cartItems, subtotal, gstAmount, grandTotal, customer = {} }) {
+export function downloadQuotationPdf({ cartItems, subtotal, gstAmount, grandTotal, customer = {} }) {
   const doc = new jsPDF({ unit: 'pt', format: 'a4' });
   const pageWidth = doc.internal.pageSize.getWidth();
   const margin = 40;
   const contentWidth = pageWidth - margin * 2;
   const now = new Date();
-  const invoiceNo = `AP-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`;
+  const quotationNo = `AP-Q-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`;
 
   // Header band
   doc.setFillColor(153, 197, 196);
@@ -35,15 +35,31 @@ export function downloadInvoicePdf({ cartItems, subtotal, gstAmount, grandTotal,
   doc.text('Plot No. 62, Sr. No. 290/B, Behind R.S. Engineering, M.I.D.C. Ahilyanagar - 414111, Maharashtra', margin, 56);
   doc.text('GSTIN: 27ACPPT2659H2ZX  |  Phone: +91 8177906464 / +91 8237583641  |  aaryanpolymer11@gmail.com', margin, 71);
 
-  // Invoice title & metadata
-  let y = 118;
+  // Unpaid notice banner
+  let y = 102;
+  doc.setFillColor(255, 243, 205);
+  doc.setDrawColor(245, 196, 0);
+  doc.roundedRect(margin, y, contentWidth, 26, 4, 4, 'FD');
+  doc.setTextColor(102, 77, 3);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(9);
+  doc.text(
+    'PAYMENT STATUS: UNPAID  |  PRICE QUOTATION / ESTIMATE ONLY (NOT A TAX INVOICE / NOT PROOF OF PAYMENT)',
+    pageWidth / 2,
+    y + 16,
+    { align: 'center' }
+  );
+
+  // Quotation title & metadata
+  y += 48;
+  doc.setTextColor(43, 48, 54);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(14);
-  doc.text('PROFORMA / GST INVOICE', margin, y);
+  doc.text('PRICE QUOTATION / ESTIMATE', margin, y);
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(10);
-  doc.text(`Invoice No: ${invoiceNo}`, pageWidth - margin, y - 6, { align: 'right' });
+  doc.text(`Quotation No: ${quotationNo}`, pageWidth - margin, y - 6, { align: 'right' });
   doc.text(`Date: ${now.toLocaleDateString('en-IN')}`, pageWidth - margin, y + 10, { align: 'right' });
 
   // Customer block
@@ -54,10 +70,10 @@ export function downloadInvoicePdf({ cartItems, subtotal, gstAmount, grandTotal,
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(10);
-  doc.text('Bill To:', margin + 12, y + 18);
+  doc.text('Prepared For:', margin + 12, y + 18);
 
   doc.setFont('helvetica', 'normal');
-  doc.text(`Name: ${customer.name?.trim() || 'Customer'}`, margin + 12, y + 34);
+  doc.text(`Name: ${customer.name?.trim() || '-'}`, margin + 12, y + 34);
   doc.text(`Phone: ${customer.phone?.trim() || '-'}   |   Email: ${customer.email?.trim() || '-'}`, margin + 12, y + 50);
 
   // Table header
@@ -124,7 +140,7 @@ export function downloadInvoicePdf({ cartItems, subtotal, gstAmount, grandTotal,
   doc.text(`Rs. ${subtotal.toFixed(2)}`, colX.amt, y, { align: 'right' });
 
   y += 18;
-  doc.text('GST (18%):', summaryX, y);
+  doc.text('Estimated GST (18%):', summaryX, y);
   doc.text(`Rs. ${gstAmount.toFixed(2)}`, colX.amt, y, { align: 'right' });
 
   y += 10;
@@ -134,15 +150,17 @@ export function downloadInvoicePdf({ cartItems, subtotal, gstAmount, grandTotal,
   y += 18;
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11.5);
-  doc.text('Grand Total:', summaryX, y);
+  doc.text('Estimated Total:', summaryX, y);
   doc.text(`Rs. ${grandTotal.toFixed(2)}`, colX.amt, y, { align: 'right' });
 
   // Footer note
-  y += 42;
-  doc.setFont('helvetica', 'normal');
+  y += 40;
+  doc.setFont('helvetica', 'bold');
   doc.setFontSize(8.5);
   doc.setTextColor(108, 118, 128);
-  doc.text('This is a computer-generated proforma/GST invoice from Aarya Polymer.', margin, y);
+  doc.text('Disclaimer: This is an unpaid price quotation/estimate and NOT a Tax Invoice or proof of payment.', margin, y);
+  doc.setFont('helvetica', 'normal');
+  doc.text('Official GST Tax Invoice will be issued by Aarya Polymer only after payment confirmation.', margin, y + 14);
 
-  doc.save(`Aarya_Polymer_Invoice_${invoiceNo}.pdf`);
+  doc.save(`Aarya_Polymer_Quotation_${quotationNo}.pdf`);
 }

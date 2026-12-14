@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { X, Minus, Plus, Trash2, Download } from 'lucide-react';
+import { X, Minus, Plus, Trash2 } from 'lucide-react';
 import CheckoutModal from './CheckoutModal';
-import { calculateGstBreakdown, downloadInvoicePdf } from '../utils/invoice';
+import { calculateGstBreakdown, downloadQuotationPdf } from '../utils/invoice';
 import { saveOrderEnquiry } from '../lib/supabase';
 import './Cart.css';
 
@@ -98,9 +98,9 @@ function Cart({ isOpen, onClose, cartItems, updateQuantity, setItemQuantity, car
   const [isCheckingOut, setIsCheckingOut] = useState(false);
   const { subtotal, gstAmount, grandTotal } = calculateGstBreakdown(cartTotal);
 
-  const handleDownloadInvoice = (customer = {}) => {
+  const handleDownloadQuotation = (customer) => {
     if (cartItems.length === 0) return;
-    downloadInvoicePdf({
+    downloadQuotationPdf({
       cartItems,
       subtotal,
       gstAmount,
@@ -148,6 +148,13 @@ function Cart({ isOpen, onClose, cartItems, updateQuantity, setItemQuantity, car
     const waUrl = `https://wa.me/${waNumber}?text=${encodedText}`;
 
     window.open(waUrl, "_blank");
+  };
+
+  const handleCloseCheckout = () => {
+    setIsCheckingOut(false);
+  };
+
+  const handleFinishOrder = () => {
     setIsCheckingOut(false);
     onClose();
   };
@@ -198,30 +205,21 @@ function Cart({ isOpen, onClose, cartItems, updateQuantity, setItemQuantity, car
                 <span className="total-amount">₹{grandTotal.toFixed(2)}</span>
               </div>
             </div>
-            <div className="cart-footer-actions">
-              <button
-                type="button"
-                className="btn btn-outline invoice-btn"
-                onClick={() => handleDownloadInvoice()}
-              >
-                <Download size={16} />
-                <span>Download Invoice</span>
-              </button>
-              <button className="btn btn-primary checkout-btn" onClick={() => setIsCheckingOut(true)}>
-                Proceed to Checkout
-              </button>
-            </div>
+            <button className="btn btn-primary checkout-btn" onClick={() => setIsCheckingOut(true)}>
+              Proceed to Checkout
+            </button>
           </div>
         )}
       </div>
 
       <CheckoutModal 
         isOpen={isCheckingOut} 
-        onClose={() => setIsCheckingOut(false)} 
+        onClose={handleCloseCheckout}
+        onDone={handleFinishOrder}
         subtotal={subtotal}
         gstAmount={gstAmount}
         grandTotal={grandTotal}
-        onDownloadInvoice={handleDownloadInvoice}
+        onDownloadQuotation={handleDownloadQuotation}
         onConfirm={handleCheckout}
       />
     </>

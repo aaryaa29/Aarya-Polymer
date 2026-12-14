@@ -10,7 +10,11 @@ function ProductCard({ product, onAddToCart }) {
   const [selectedSize, setSelectedSize] = useState(defaultSize);
   const [isCardPulsing, setIsCardPulsing] = useState(false);
   const [isJustAdded, setIsJustAdded] = useState(false);
-  const [isDetailsOpen, setIsDetailsOpen] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isDismissed, setIsDismissed] = useState(false);
+  const [isTouchOpen, setIsTouchOpen] = useState(false);
+
+  const isDetailsOpen = isTouchOpen || (isHovered && !isDismissed);
 
   const activeVariant = variants
     ? variants.find(v => v.size === selectedSize) || variants[0]
@@ -21,6 +25,18 @@ function ProductCard({ product, onAddToCart }) {
     setIsCardPulsing(false);
     requestAnimationFrame(() => setIsCardPulsing(true));
     setTimeout(() => setIsCardPulsing(false), 380);
+  };
+
+  const handleToggleDetails = (e) => {
+    e.stopPropagation();
+    if (isDetailsOpen) {
+      setIsDismissed(true);
+      setIsTouchOpen(false);
+    } else {
+      setIsDismissed(false);
+      setIsTouchOpen(true);
+    }
+    triggerCardPulse();
   };
 
   const handleAdd = (e) => {
@@ -39,15 +55,20 @@ function ProductCard({ product, onAddToCart }) {
     <div
       className={`product-card ${isCardPulsing ? 'card-clicked' : ''} ${isDetailsOpen ? 'details-open' : ''}`}
       onClick={triggerCardPulse}
-      onMouseLeave={() => setIsDetailsOpen(false)}
+      onPointerEnter={(e) => {
+        if (e.pointerType === 'mouse') {
+          setIsHovered(true);
+        }
+      }}
+      onPointerLeave={() => {
+        setIsHovered(false);
+        setIsDismissed(false);
+        setIsTouchOpen(false);
+      }}
     >
       <div
         className="product-image-container"
-        onClick={(e) => {
-          e.stopPropagation();
-          setIsDetailsOpen(prev => !prev);
-          triggerCardPulse();
-        }}
+        onClick={handleToggleDetails}
       >
         {product.image ? (
           <img src={product.image} alt={product.name} className="product-image" />

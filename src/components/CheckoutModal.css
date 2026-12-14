@@ -139,6 +139,47 @@
   gap: 0.45rem;
 }
 
+.checkout-quotation-hint {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin: 0.1rem 0;
+}
+
+.checkout-submitted {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.checkout-submitted-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: var(--ice-blue-soft);
+  color: var(--ice-blue-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkout-submitted h3 {
+  font-size: 1.2rem;
+  color: var(--text-primary);
+}
+
+.checkout-submitted p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.checkout-submitted .checkout-modal-footer {
+  width: 100%;
+}
+
 .checkout-modal-submit {
   width: 100%;
   padding: 0.85rem;

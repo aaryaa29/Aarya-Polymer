@@ -28,7 +28,7 @@ function TermsAndConditions() {
             <h2>2. Product Listings, Pricing &amp; GST</h2>
             <ul>
               <li>Displayed product prices are in Indian Rupees (INR) for the selected pack size (such as 100 ml or 500 ml) before tax.</li>
-              <li>Goods and Services Tax (GST) at <strong>18%</strong> is calculated on the cart subtotal and shown before checkout, and you may download a proforma/GST invoice directly from the cart or checkout screen.</li>
+              <li>Goods and Services Tax (GST) at <strong>18%</strong> is calculated on the cart subtotal and shown before checkout. After entering your contact details, you may download an unpaid <strong>Price Quotation / Estimate</strong>; this estimate is not a Tax Invoice or proof of payment, and the official GST Tax Invoice is issued by Aarya Polymer only after payment confirmation.</li>
               <li>Freight charges and bulk-order rates are confirmed directly by our sales team on WhatsApp, email, or final invoice prior to dispatch.</li>
               <li>Product availability and pricing are subject to change without prior notice.</li>
             </ul>
