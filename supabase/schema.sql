@@ -1,4 +1,29 @@
--- Customer enquiries table + quotations PDF storage bucket
+-- Aarya Polymer Supabase schema: products & enquiries tables
+
+create table if not exists public.products (
+  id integer primary key,
+  name text not null,
+  description text not null,
+  price_100ml numeric(10, 2),
+  price_500ml numeric(10, 2),
+  old_price numeric(10, 2),
+  new_price numeric(10, 2),
+  variants jsonb,
+  details jsonb,
+  is_active boolean not null default true,
+  created_at timestamptz not null default now()
+);
+
+grant select on table public.products to anon, authenticated;
+
+alter table public.products enable row level security;
+
+create policy "Public read access for products"
+  on public.products
+  for select
+  to anon, authenticated
+  using (is_active = true);
+
 create table if not exists public.enquiries (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
@@ -28,29 +53,3 @@ create policy "Allow anonymous enquiry inserts"
   for insert
   to anon
   with check (true);
-
-insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('quotations', 'quotations', true, 5242880, array['application/pdf'])
-on conflict (id) do update
-  set public = true,
-      file_size_limit = 5242880,
-      allowed_mime_types = array['application/pdf'];
-
-create policy "Public read access for quotations"
-  on storage.objects
-  for select
-  to anon
-  using (bucket_id = 'quotations');
-
-create policy "Allow anonymous quotation uploads"
-  on storage.objects
-  for insert
-  to anon
-  with check (bucket_id = 'quotations');
-
-create policy "Allow anonymous quotation updates"
-  on storage.objects
-  for update
-  to anon
-  using (bucket_id = 'quotations')
-  with check (bucket_id = 'quotations');

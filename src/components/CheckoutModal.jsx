@@ -67,7 +67,7 @@ function CheckoutModal({
             </div>
             <h3>Order Enquiry Sent</h3>
             <p>
-              Your order message and Quotation PDF link have been opened in WhatsApp, and a PDF copy was downloaded to your device. Official GST Tax Invoice will be issued after payment confirmation.
+              Your itemized Price Quotation has been opened in WhatsApp. You can also download the unpaid Price Quotation PDF below; the official GST Tax Invoice will be issued after payment confirmation.
             </p>
             <div className="checkout-modal-footer">
               <button
