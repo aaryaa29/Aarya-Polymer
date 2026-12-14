@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Cart from './components/Cart';
 import Home from './pages/Home';
 import About from './pages/About';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import TermsAndConditions from './pages/TermsAndConditions';
 import './App.css';
 
 function App() {
@@ -60,12 +62,19 @@ function App() {
         <Routes>
           <Route path="/" element={<Home addToCart={addToCart} />} />
           <Route path="/about" element={<About />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
         </Routes>
 
         <footer className="footer">
           <div className="container">
             <div className="footer-content">
               <p>&copy; {new Date().getFullYear()} Aarya Polymer. All rights reserved.</p>
+              <div className="footer-links">
+                <Link to="/about">About Us</Link>
+                <Link to="/privacy-policy">Privacy Policy</Link>
+                <Link to="/terms-and-conditions">Terms &amp; Conditions</Link>
+              </div>
               <p className="gstin">GSTIN: 27ACPPT2659H2ZX</p>
             </div>
           </div>
