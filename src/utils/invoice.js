@@ -35,23 +35,8 @@ export function downloadQuotationPdf({ cartItems, subtotal, gstAmount, grandTota
   doc.text('Plot No. 62, Sr. No. 290/B, Behind R.S. Engineering, M.I.D.C. Ahilyanagar - 414111, Maharashtra', margin, 56);
   doc.text('GSTIN: 27ACPPT2659H2ZX  |  Phone: +91 8177906464 / +91 8237583641  |  aaryanpolymer11@gmail.com', margin, 71);
 
-  // Unpaid notice banner
-  let y = 102;
-  doc.setFillColor(255, 243, 205);
-  doc.setDrawColor(245, 196, 0);
-  doc.roundedRect(margin, y, contentWidth, 26, 4, 4, 'FD');
-  doc.setTextColor(102, 77, 3);
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(9);
-  doc.text(
-    'PAYMENT STATUS: UNPAID  |  PRICE QUOTATION / ESTIMATE ONLY (NOT A TAX INVOICE / NOT PROOF OF PAYMENT)',
-    pageWidth / 2,
-    y + 16,
-    { align: 'center' }
-  );
-
   // Quotation title & metadata
-  y += 48;
+  let y = 118;
   doc.setTextColor(43, 48, 54);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(14);
@@ -81,9 +66,9 @@ export function downloadQuotationPdf({ cartItems, subtotal, gstAmount, grandTota
   const colX = {
     no: margin + 8,
     name: margin + 36,
-    pack: margin + 275,
-    qty: margin + 340,
-    rate: margin + 405,
+    pack: margin + 270,
+    qty: margin + 352,
+    rate: margin + 430,
     amt: pageWidth - margin - 8,
   };
 
@@ -95,8 +80,8 @@ export function downloadQuotationPdf({ cartItems, subtotal, gstAmount, grandTota
   doc.text('#', colX.no, y + 16);
   doc.text('Product Description', colX.name, y + 16);
   doc.text('Pack', colX.pack, y + 16);
-  doc.text('Qty', colX.qty, y + 16);
-  doc.text('Rate (Rs.)', colX.rate, y + 16);
+  doc.text('Qty', colX.qty, y + 16, { align: 'right' });
+  doc.text('Rate (Rs.)', colX.rate, y + 16, { align: 'right' });
   doc.text('Amount (Rs.)', colX.amt, y + 16, { align: 'right' });
 
   // Table rows
@@ -116,14 +101,14 @@ export function downloadQuotationPdf({ cartItems, subtotal, gstAmount, grandTota
       doc.rect(margin, y, contentWidth, 24, 'F');
     }
 
-    const nameLines = doc.splitTextToSize(item.name, 225);
+    const nameLines = doc.splitTextToSize(item.name, 220);
     const rowHeight = Math.max(24, nameLines.length * 13 + 10);
 
     doc.text(String(index + 1), colX.no, y + 16);
     doc.text(nameLines, colX.name, y + 16);
     doc.text(item.size || 'Std', colX.pack, y + 16);
-    doc.text(String(item.quantity), colX.qty, y + 16);
-    doc.text(item.newPrice.toFixed(2), colX.rate, y + 16);
+    doc.text(String(item.quantity), colX.qty, y + 16, { align: 'right' });
+    doc.text(item.newPrice.toFixed(2), colX.rate, y + 16, { align: 'right' });
     doc.text(lineAmount.toFixed(2), colX.amt, y + 16, { align: 'right' });
 
     doc.setDrawColor(225, 234, 234);
