@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Cart from './components/Cart';
+import FloatingActions from './components/FloatingActions';
 import Home from './pages/Home';
 import About from './pages/About';
 import PrivacyPolicy from './pages/PrivacyPolicy';
@@ -88,6 +89,8 @@ function App() {
           setItemQuantity={setItemQuantity}
           cartTotal={getCartTotal()}
         />
+
+        <FloatingActions />
       </div>
     </Router>
   );

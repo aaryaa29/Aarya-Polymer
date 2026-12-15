@@ -1,5 +1,3 @@
-import { jsPDF } from 'jspdf';
-
 export const GST_RATE = 0.18;
 
 export function calculateGstBreakdown(subtotal) {
@@ -17,7 +15,8 @@ export function createQuotationNumber(now = new Date()) {
   return `AP-Q-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`;
 }
 
-export function buildQuotationPdf({ cartItems, subtotal, gstAmount, grandTotal, customer = {}, quotationNo: providedQuotationNo }) {
+export async function buildQuotationPdf({ cartItems, subtotal, gstAmount, grandTotal, customer = {}, quotationNo: providedQuotationNo }) {
+  const { jsPDF } = await import('jspdf');
   const doc = new jsPDF({ unit: 'pt', format: 'a4' });
   const pageWidth = doc.internal.pageSize.getWidth();
   const margin = 40;
@@ -155,14 +154,14 @@ export function buildQuotationPdf({ cartItems, subtotal, gstAmount, grandTotal, 
   return { doc, quotationNo, fileName };
 }
 
-export function downloadQuotationPdf(params) {
-  const { doc, quotationNo, fileName } = buildQuotationPdf(params);
+export async function downloadQuotationPdf(params) {
+  const { doc, quotationNo, fileName } = await buildQuotationPdf(params);
   doc.save(fileName);
   return quotationNo;
 }
 
-export function getQuotationPdfBlob(params) {
-  const { doc, quotationNo, fileName } = buildQuotationPdf(params);
+export async function getQuotationPdfBlob(params) {
+  const { doc, quotationNo, fileName } = await buildQuotationPdf(params);
   const blob = doc.output('blob');
   return { doc, blob, quotationNo, fileName };
 }

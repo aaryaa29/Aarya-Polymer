@@ -44,16 +44,17 @@
 }
 
 .checkout-modal-header {
-  text-align: center;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.25rem;
 }
 
-.checkout-modal-logo {
-  height: 58px;
+.checkout-modal-emblem {
+  height: 52px;
   width: auto;
   max-width: 100%;
   object-fit: contain;
   display: block;
-  margin: 0 auto 1.25rem auto;
 }
 
 .checkout-modal-form {

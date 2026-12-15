@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { ShoppingCart, X, Phone, Menu, CheckCircle2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import logo from '../assets/aarya-polymer-design.png';
+import { AP_LOGO_DATA_URI } from '../assets/apLogoData';
 import './Navbar.css';
 
 const TICKER_CHECKPOINTS = [
@@ -109,8 +109,16 @@ function Navbar({ cartCount, onCartClick }) {
       <nav className="navbar">
         <div className="container navbar-content">
           <div className="navbar-logo">
-            <Link to="/" onClick={closeMobileMenu}>
-              <img src={logo} alt="Aarya Polymer Logo" className="logo-img" />
+            <Link to="/" onClick={closeMobileMenu} className="brand-lockup">
+              <img
+                src={AP_LOGO_DATA_URI}
+                alt="Aarya Polymer Logo"
+                className="logo-emblem"
+                width="90"
+                height="52"
+                loading="eager"
+                decoding="sync"
+              />
             </Link>
           </div>
           

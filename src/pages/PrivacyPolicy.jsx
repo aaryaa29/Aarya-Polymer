@@ -43,7 +43,7 @@ function PrivacyPolicy() {
             <ul>
               <li>To prepare and open your pre-filled order message on WhatsApp with our sales desk</li>
               <li>To email order confirmations, proforma/GST invoices, quotation updates, and dispatch information</li>
-              <li>To store your enquiry record securely in our Supabase database so our team can manage fulfillment and GST invoicing</li>
+              <li>To store your enquiry record securely in our order management system so our team can manage fulfillment and GST invoicing</li>
               <li>We do not sell, rent, or trade your email address or phone number to third-party marketers</li>
             </ul>
           </section>
@@ -51,7 +51,7 @@ function PrivacyPolicy() {
           <section className="legal-section">
             <h2>4. Third-Party Services</h2>
             <p>
-              Submitting an order or bulk enquiry opens WhatsApp (wa.me) to message our sales number and stores a copy of your enquiry in Supabase. Your use of WhatsApp is also governed by WhatsApp&apos;s own privacy policy.
+              Submitting an order or bulk enquiry opens WhatsApp (wa.me) to message our sales number and securely logs your enquiry so our sales team can respond promptly. Your use of WhatsApp is also governed by WhatsApp&apos;s own privacy policy.
             </p>
           </section>
 

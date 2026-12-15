@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { X, Download, CheckCircle2 } from 'lucide-react';
-import logo from '../assets/aarya-polymer-design.png';
+import { AP_LOGO_DATA_URI } from '../assets/apLogoData';
 import PhoneInput from './PhoneInput';
 import './CheckoutModal.css';
 
@@ -57,7 +57,7 @@ function CheckoutModal({
         </button>
 
         <div className="checkout-modal-header">
-          <img src={logo} alt="Aarya Polymer Logo" className="checkout-modal-logo" />
+          <img src={AP_LOGO_DATA_URI} alt="Aarya Polymer Logo" className="checkout-modal-emblem" />
         </div>
 
         {isSubmitted ? (
